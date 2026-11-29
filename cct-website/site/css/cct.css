@@ -1165,7 +1165,7 @@ body.project-lightbox-open{overflow:hidden}
 .photo-progress-badge{position:absolute;z-index:1;left:.75rem;bottom:.75rem;display:inline-flex;align-items:center;padding:.45rem .65rem;background:rgba(14,33,108,.96);color:#fff;font:600 .75rem/1.2 var(--sans);letter-spacing:.02em;border-radius:.2rem}
 
 
-/* Ronald?s customer spotlight. */
+/* Customer spotlight. */
 .customer-spotlight{background:var(--cct-paper);padding-block:clamp(56px,7vw,96px)}
 .spotlight-grid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);align-items:center;gap:clamp(28px,5vw,68px);width:min(100%,1120px);margin-inline:auto}
 .spotlight-copy{min-width:0}
@@ -1278,3 +1278,88 @@ body.project-lightbox-open{overflow:hidden}
 @media(min-width:761px) and (max-width:1023px){.page-home .hero-promo-slot{right:20px;bottom:72px}.page-home .hero-promo{gap:10px;padding:8px 12px}.page-home .hero-promo-title{font-size:15px}}
 @media(max-width:760px){.page-home .hero-promo-slot{position:relative;order:3;left:auto;right:auto;bottom:auto;height:0;max-width:none;z-index:6}.page-home .hero-promo{position:absolute;left:12px;bottom:12px;max-width:calc(100% - 128px);gap:9px;padding:7px 11px}.page-home .hero-promo-label{font-size:10px;letter-spacing:.12em}.page-home .hero-promo-title{font-size:14px}.page-home .hero-promo-arrow{font-size:15px}}
 @media(prefers-reduced-motion:reduce){.page-home .hero-promo{animation:none}.page-home .hero-promo::before,.page-home .hero-promo::after{animation:none;opacity:0}}
+
+.project-gallery-grid .project-process-video video{display:block;width:100%;height:100%;object-fit:cover;background:#111}.project-gallery-grid .project-process-video figcaption{position:absolute;bottom:0}
+
+.project-gallery-grid figure.project-process-video{grid-column:1/-1;aspect-ratio:16/9;max-height:540px}.project-gallery-grid .project-process-video video{object-fit:contain}.project-gallery-grid .project-process-video figcaption{top:0;bottom:auto}
+
+
+/* Gallery project cards and project-specific viewer */
+.page-gallery .gallery-hero-summary{display:grid;place-items:center;padding:clamp(28px,5vw,72px);background:radial-gradient(ellipse at 68% 50%,rgba(235,199,106,.13),transparent 55%),linear-gradient(135deg,var(--cct-blue),var(--cct-blue-deep))}
+.page-gallery .gallery-hero-summary::after{display:none}
+.gallery-hero-summary-copy{width:min(100%,440px);padding:clamp(22px,4vw,48px);border-left:1px solid var(--gold);color:var(--paper)}
+.gallery-hero-summary-copy h2{margin:.35rem 0 1rem;font:400 clamp(34px,4.3vw,60px)/1.05 var(--display)}
+.gallery-hero-summary-copy h2 em{color:var(--gold)}
+.gallery-hero-summary-copy>p:last-child{max-width:34ch;color:rgba(255,255,255,.82)}
+.project-gallery-grid figure.project-card,.project-gallery-grid figure.project-card:first-child{grid-column:auto;aspect-ratio:4/3;isolation:isolate}
+.project-gallery-grid .project-card-trigger{position:absolute;z-index:1;inset:0;display:block;width:100%;height:100%;padding:0;border:0;border-radius:inherit;background:transparent;text-align:left;cursor:pointer}
+.project-gallery-grid .project-card-trigger:focus-visible{outline:3px solid var(--gold);outline-offset:-4px}
+.project-gallery-grid .project-card-cover{position:absolute;inset:0;display:block;overflow:hidden;background:var(--cct-blue)}
+.project-gallery-grid .project-card-cover img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .45s var(--ease)}
+.project-gallery-grid .project-card:hover .project-card-cover img,.project-gallery-grid .project-card-trigger:focus-visible .project-card-cover img{transform:scale(1.035)}
+.project-gallery-grid figure.project-card::after{position:absolute;z-index:1;inset:28% 0 0;content:"";background:linear-gradient(180deg,transparent,rgba(9,16,29,.88));pointer-events:none}
+.project-gallery-grid .project-card-caption{position:absolute;z-index:2;right:0;bottom:0;left:0;display:grid;gap:.2rem;padding:1rem 1.1rem;background:transparent;color:#fff;pointer-events:none}
+.project-gallery-grid .project-card-type{color:var(--gold);font-size:.62rem;letter-spacing:.15em}
+.project-gallery-grid .project-card-title{font:400 clamp(20px,2.2vw,27px)/1.12 var(--serif);text-wrap:balance}
+.project-gallery-grid .project-card-location{color:rgba(255,255,255,.86);font-size:.78rem;line-height:1.3}
+.project-gallery-grid .project-card-metadata{margin-top:.2rem;color:var(--gold);font-size:.68rem;letter-spacing:.035em}
+.gallery-process{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center;gap:clamp(24px,5vw,72px);background:#f7f4ec}
+.gallery-process-copy h2{margin:.65rem 0 1rem;font:400 clamp(38px,5vw,64px)/1.05 var(--display);color:var(--ink)}
+.gallery-process-copy h2 em{color:var(--cct-gold-on-light)}
+.gallery-process-video{width:100%;max-width:820px;aspect-ratio:16/9;margin:0;background:#080f29;box-shadow:0 20px 48px rgba(8,17,48,.18)}
+.gallery-process-video video{display:block;width:100%;height:100%;object-fit:contain}
+dialog.project-gallery-viewer{width:min(1120px,calc(100vw - 28px));max-width:none;max-height:min(94dvh,1100px);margin:auto;padding:0;overflow:hidden;border:1px solid rgba(235,199,106,.72);border-radius:var(--cct-radius);background:var(--paper);color:var(--ink);box-shadow:0 28px 90px rgba(0,0,0,.42)}
+dialog.project-gallery-viewer::backdrop{background:rgba(5,13,40,.82);backdrop-filter:blur(3px)}
+.project-viewer-shell{display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;gap:14px;max-height:min(94dvh,1100px);padding:clamp(14px,2.2vw,26px)}
+.project-viewer-header{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;padding-bottom:12px;border-bottom:1px solid rgba(14,33,108,.16)}
+.project-viewer-header .section-kicker{margin:0 0 4px;color:var(--cct-gold-on-light);font-size:.64rem}
+.project-viewer-header h2{font:400 clamp(24px,3vw,38px)/1.1 var(--serif);color:var(--cct-blue)}
+.project-viewer-location{margin-top:3px;color:#555;font-size:.88rem}
+.project-viewer-close{flex:0 0 auto;width:42px;height:42px;border:1px solid var(--cct-blue);border-radius:50%;background:transparent;color:var(--cct-blue);font-size:28px;line-height:1;cursor:pointer}
+.project-viewer-close:hover,.project-viewer-close:focus-visible{background:var(--cct-blue);color:#fff}
+.project-viewer-stage{display:grid;place-items:center;min-height:240px;max-height:58vh;overflow:auto;background:#0b1643;color:#fff;touch-action:pan-y pinch-zoom}
+.project-viewer-photo{position:relative;display:grid;place-items:center;width:100%;height:100%;min-height:240px;margin:0}
+.project-viewer-photo img{display:block;width:auto;max-width:100%;height:auto;max-height:56vh;object-fit:contain}
+.project-viewer-photo figcaption{position:absolute;right:0;bottom:0;left:0;padding:10px 14px;background:linear-gradient(0deg,rgba(9,16,29,.82),transparent);color:#fff;font-size:.85rem;pointer-events:none}
+.project-before-after{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;width:100%;height:100%;min-height:260px;background:var(--gold)}
+.project-before-after figure{position:relative;display:grid;place-items:center;min-width:0;min-height:0;margin:0;overflow:hidden;background:#0b1643}
+.project-before-after img{display:block;width:100%;height:100%;max-height:58vh;object-fit:contain}
+.project-before-after figcaption{position:absolute;top:10px;left:10px;padding:5px 10px;background:var(--cct-blue);color:#fff;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase}
+.project-viewer-controls{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px}
+.project-viewer-controls button{min-height:40px;padding:7px 14px;border:1px solid var(--cct-blue);border-radius:3px;background:var(--cct-blue);color:#fff;font-size:.82rem;cursor:pointer}
+.project-viewer-controls button:last-child{justify-self:end}
+.project-viewer-controls button:hover,.project-viewer-controls button:focus-visible{border-color:var(--gold);background:#182f82}
+.project-viewer-status{color:#34405c;font-size:.8rem;text-align:center}
+.project-viewer-thumbnails{display:flex;gap:8px;max-width:100%;overflow-x:auto;padding:3px 2px 7px;scrollbar-color:var(--cct-blue) transparent;scrollbar-width:thin}
+.project-viewer-thumbnail{position:relative;flex:0 0 94px;display:grid;grid-template-rows:58px auto;gap:4px;min-width:0;padding:3px;border:1px solid rgba(14,33,108,.3);border-radius:3px;background:#fff;color:var(--cct-blue);text-align:left;cursor:pointer}
+.project-viewer-thumbnail[aria-current="true"]{border:2px solid var(--cct-gold-on-light);padding:2px;box-shadow:0 0 0 1px var(--gold)}
+.project-viewer-thumbnail:focus-visible{outline:3px solid var(--cct-blue);outline-offset:2px}
+.project-viewer-thumbnail img{width:100%;height:58px;object-fit:cover;background:var(--cct-blue)}
+.project-viewer-thumbnail span{overflow:hidden;font-size:.62rem;line-height:1.2;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:700px){.gallery-process{grid-template-columns:1fr}.project-gallery-grid figure.project-card,.project-gallery-grid figure.project-card:first-child{grid-column:auto;aspect-ratio:4/3}.project-gallery-grid .project-card-caption{padding:.8rem}.project-gallery-grid .project-card-title{font-size:21px}.project-viewer-shell{gap:10px;padding:12px}.project-viewer-stage{max-height:54vh;min-height:190px}.project-viewer-photo{min-height:190px}.project-viewer-photo img{max-height:52vh}.project-before-after{grid-template-columns:1fr;grid-template-rows:repeat(2,minmax(160px,1fr));gap:1px;min-height:0;max-height:54vh;overflow-y:auto}.project-before-after img{max-height:38vh}.project-viewer-controls{gap:6px}.project-viewer-controls button{min-height:38px;padding:6px 9px;font-size:.75rem}.project-viewer-status{font-size:.72rem}.project-viewer-thumbnail{flex-basis:78px;grid-template-rows:52px auto}.project-viewer-thumbnail img{height:52px}}
+@media(max-width:560px){.project-gallery-grid{grid-template-columns:minmax(0,1fr)}.project-gallery-grid figure.project-card,.project-gallery-grid figure.project-card:first-child{aspect-ratio:1.25}.gallery-hero-summary{min-height:220px;padding:22px}.gallery-hero-summary-copy{padding:20px}}
+@media(prefers-reduced-motion:reduce){.project-gallery-grid .project-card-cover img{transition:none}.project-viewer-thumbnails{scroll-behavior:auto}}
+
+.page-services .service-audience-comparison-images{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+.page-services .service-audience-comparison-item{min-width:0;margin:0}
+.page-services .service-audience-photo.service-audience-photo--commercial-kitchen{aspect-ratio:3/4}
+.page-services .service-audience-photo--commercial-kitchen img{object-fit:cover;object-position:center}
+.page-services .service-audience-comparison-item figcaption{padding-top:6px;color:var(--gold);font:400 10px/1.3 var(--display);letter-spacing:.08em;text-transform:uppercase}
+.page-services .service-audience-comparison-caption{padding-top:9px}
+@media(max-width:700px){.page-services .service-audience-comparison-images{gap:8px}.page-services .service-audience-comparison-item figcaption{font-size:10px}.page-services .service-audience-comparison-caption{padding-top:8px}}
+.page-services .service-audience-photo--commercial-kitchen{background:var(--cct-blue-deep)}
+.page-services .service-audience-photo--commercial-kitchen img{object-fit:contain;object-position:center}
+
+
+.page-services .service-audience-photo.service-audience-photo--commercial-kitchen{aspect-ratio:9/10;overflow:hidden}
+.page-services .service-audience-photo--commercial-kitchen img{width:100%;height:100%;object-fit:cover;object-position:50% 68%}
+.project-before-after--commercial-kitchen{width:100%;height:auto;min-height:0;aspect-ratio:1.8/1;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;overflow:hidden}
+.project-before-after--commercial-kitchen figure{width:100%;height:100%;min-height:0;aspect-ratio:9/10}
+.project-before-after--commercial-kitchen img{width:100%;height:100%;max-height:none;object-fit:cover;object-position:50% 68%}
+@media(max-width:700px){.project-before-after--commercial-kitchen{height:auto;max-height:none;min-height:0;aspect-ratio:auto;grid-template-columns:minmax(0,1fr);grid-template-rows:none;overflow:visible}.project-before-after--commercial-kitchen figure{width:100%;height:auto;aspect-ratio:9/10}.project-before-after--commercial-kitchen img{width:100%;height:100%;max-height:none;object-fit:cover;object-position:50% 68%}}
+
+.project-viewer-stage--commercial-kitchen{place-items:start center}
+.project-before-after--commercial-kitchen{aspect-ratio:2/1}
+.project-before-after--commercial-kitchen figure{aspect-ratio:1/1}
+@media(max-width:700px){.project-before-after--commercial-kitchen{aspect-ratio:auto}.project-before-after--commercial-kitchen figure{aspect-ratio:3/2}}
+@media(min-width:761px) and (max-width:960px){.page-about-us .about-profile{grid-template-columns:1fr;align-items:start;gap:32px}.page-about-us .about-photo{max-width:420px}.page-about-us .about-copy{max-width:760px}}

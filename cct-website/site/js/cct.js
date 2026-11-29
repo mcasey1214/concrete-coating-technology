@@ -249,7 +249,8 @@
         if (!figure.hidden) visible += 1;
       });
       galleryGrid.dataset.visibleCount = String(visible);
-      if (status) status.textContent = `${visible} ${visible === 1 ? 'photo' : 'photos'} shown`;
+      const itemLabel = galleryGrid.dataset.itemLabel || 'photo';
+      if (status) status.textContent = `${visible} ${visible === 1 ? itemLabel : `${itemLabel}s`} shown`;
     };
     filterButtons.forEach(button => button.addEventListener('click', () => applyFilter(button.dataset.galleryFilter)));
     applyFilter('all');
@@ -498,7 +499,7 @@
   reviewToggle?.addEventListener('click', () => {
     const expanded = reviewToggle.getAttribute('aria-expanded') !== 'true';
     reviewToggle.setAttribute('aria-expanded', String(expanded));
-    reviewToggle.textContent = expanded ? 'Show Less' : 'Read Ronald\'s Full Review';
+    reviewToggle.textContent = expanded ? 'Show Less' : 'Read the Full Review';
     if (fullReview) fullReview.hidden = !expanded;
     if (collapsedQuote) collapsedQuote.hidden = expanded;
   });
