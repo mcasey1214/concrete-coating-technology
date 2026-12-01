@@ -44,7 +44,7 @@
   letter-spacing: .08em;
   cursor: pointer;
   opacity: 0;
-  pointer-events: none;
+  pointer-events: auto;
 }
 .page-gallery .gallery-showcase-toggle:hover,
 .page-gallery .gallery-showcase-toggle:focus-visible {
