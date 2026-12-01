@@ -1,0 +1,14 @@
+{
+  "name": "cct-responsive-regression",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:visual": "playwright test visual.spec.cjs",
+    "preview:mobile": "node server.cjs --secure-preview"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.13.0",
+    "@playwright/test": "1.63.0",
+    "pngjs": "7.0.0"
+  }
+}

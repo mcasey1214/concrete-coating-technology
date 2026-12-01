@@ -1112,6 +1112,24 @@ body.project-lightbox-open{overflow:hidden}
 .inquiry-dialog-close{flex:0 0 44px;width:44px;height:44px;border:1px solid var(--cct-blue);border-radius:var(--cct-radius);background:#fff;color:var(--cct-blue);font:400 28px/1 var(--cct-font-ui);cursor:pointer}
 .inquiry-dialog-close:hover{background:var(--cct-blue);color:#fff}
 .inquiry-dialog-open{overflow:hidden}
+
+/* Reflow enlarged text rather than widening the document or clipping it. */
+h1,h2,h3,h4,h5,h6,p,blockquote,cite,label,.button,.contact-methods a{overflow-wrap:anywhere}
+.home-service-links a,.home-service-links a>span,.hero-promo-text,.review-controls button,.related-links a{overflow-wrap:anywhere;min-inline-size:0}
+.review-controls{flex-wrap:wrap}
+.nav-drop:not(.open) .nav-drop-menu{display:none}
+.nav-drop-menu{left:calc(-14px + var(--nav-menu-shift,0px))}
+.site-header .brand img{max-width:100%}
+.section-heading>*,.contact-layout>*,.contact-methods,.spotlight-copy,.inquiry-dialog-heading>div,.footer-top>*{min-inline-size:0}
+.cct-inquiry-form{grid-template-columns:minmax(0,1fr);align-content:start;min-inline-size:0}
+.cct-inquiry-form input,.cct-inquiry-form textarea{min-inline-size:0;max-inline-size:100%}
+.inquiry-dialog-backdrop{inset:auto;left:var(--inquiry-vp-left,0px);top:var(--inquiry-vp-top,0px);width:var(--inquiry-vp-width,100%);height:var(--inquiry-vp-height,100vh);height:var(--inquiry-vp-height,100dvh)}
+.inquiry-dialog-panel{display:flex;flex-direction:column;min-inline-size:0;max-inline-size:100%;max-height:100%}
+.inquiry-dialog-heading{flex:0 0 auto;min-height:44px}
+.inquiry-dialog-heading>div{max-height:40vh;max-height:calc(var(--inquiry-vp-height,100vh) * .4);overflow:auto}
+.inquiry-dialog-close{height:auto;min-height:44px;align-self:flex-start}
+.inquiry-dialog-panel>.cct-inquiry-form{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;scroll-padding-block:8px}
+.cct-inquiry-form .form-status[data-state="success"]{padding:14px;border-left:4px solid var(--cct-blue);background:#fff;color:var(--cct-ink);font-size:17px;font-weight:700;line-height:1.5}
 .page-hero .eyebrow,.page-hero h1,.page-hero>p:not(.eyebrow),.page-hero>.button,.final-cta .button{position:relative;z-index:1}
 .page-hero>p:not(.eyebrow){font-size:clamp(16px,1.2vw,18px);line-height:1.6}
 .footer{background:var(--cct-blue);color:#fff;border-top:1px solid rgba(235,199,106,.42)}
@@ -1121,9 +1139,9 @@ body.project-lightbox-open{overflow:hidden}
 @media(max-width:1100px){.site-header{grid-template-columns:auto minmax(0,1fr);gap:14px;padding-inline:20px}.site-header .brand img{width:148px}.primary-nav{grid-column:2;gap:clamp(6px,1vw,12px)}.primary-nav>a:not(.nav-cta),.nav-drop-toggle{font-size:13px}.primary-nav .nav-cta{font-size:13px;padding-inline:9px}}
 @media(min-width:761px) and (max-width:900px){.site-header{gap:10px;padding-inline:16px}.site-header .brand img{width:clamp(120px,16vw,140px)}.primary-nav{gap:clamp(4px,.8vw,8px)}.primary-nav>a:not(.nav-cta),.nav-drop-toggle{font-size:14px}.primary-nav .nav-cta{min-height:42px;padding:8px 9px;font-size:13px}}
 @media(max-width:760px){
- .site-header{top:32px;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:36px auto;align-items:center;gap:4px 8px;height:auto;min-height:0;padding:6px 12px 8px}
+ .site-header{top:32px;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:minmax(36px,auto) auto;align-items:center;gap:4px 8px;height:auto;min-height:0;padding:6px 12px 8px}
  .site-header .brand{grid-column:1;grid-row:1}.site-header .brand img{width:clamp(118px,34vw,145px);height:36px}
- .header-phone{display:inline-flex;grid-column:2;grid-row:1;align-items:center;justify-content:center;width:max-content;max-width:100%;min-height:34px;padding:6px 9px;border:1px solid var(--cct-gold);border-radius:var(--cct-radius);background:var(--cct-gold);color:#111;text-decoration:none;font:600 12px/1.2 var(--cct-font-ui);white-space:nowrap}
+ .header-phone{display:inline-flex;flex-wrap:wrap;grid-column:2;grid-row:1;align-items:center;justify-content:center;width:max-content;max-width:min(100%,calc(100vw - 150px));min-height:34px;padding:6px 9px;border:1px solid var(--cct-gold);border-radius:var(--cct-radius);background:var(--cct-gold);color:#111;text-decoration:none;font:600 12px/1.2 var(--cct-font-ui);white-space:normal}
  .primary-nav{grid-column:1/-1;grid-row:2;display:flex;flex-wrap:wrap;justify-content:flex-start;gap:0 9px;width:100%;padding:0;background:transparent}
  .primary-nav>a:not(.nav-cta),.nav-drop-toggle{min-height:42px;padding:0 2px;font-size:14px}
  .primary-nav .nav-cta{flex:0 0 100%;width:min(100%,320px);min-height:42px;margin:4px auto 0;padding:9px 11px;font-size:15px;white-space:normal}
@@ -1151,8 +1169,8 @@ body.project-lightbox-open{overflow:hidden}
  .coating-benefits{grid-template-columns:1fr}.commercial-applications{grid-template-columns:repeat(2,minmax(0,1fr))}
  .contact-layout{grid-template-columns:1fr;gap:24px}.contact-inquiry{grid-template-columns:1fr;gap:24px}
  .page-home .brand-promises{grid-template-columns:minmax(0,1fr);gap:12px;padding:18px 14px}.page-home .brand-promises>div{width:100%;min-height:0;min-width:0;padding:4px 0}.page-home .brand-promises>div:last-child{grid-column:auto;width:100%;justify-self:stretch}.page-home .brand-promises img{width:min(100%,200px);max-height:none}
- .inquiry-dialog-backdrop{place-items:end center;padding:8px}
- .inquiry-dialog-panel{width:100%;max-height:calc(100dvh - 16px);padding:20px 18px;border-top-width:5px}
+ .inquiry-dialog-backdrop{place-items:end center;padding:8px;padding:max(8px,env(safe-area-inset-top,0px)) max(8px,env(safe-area-inset-right,0px)) max(8px,env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))}
+ .inquiry-dialog-panel{width:100%;max-height:100%;padding:20px 18px;border-top-width:5px}
  .inquiry-dialog-heading{gap:12px;margin-bottom:14px}.inquiry-dialog-heading h2{font-size:clamp(28px,8vw,38px)}.inquiry-dialog-heading p:last-child{font-size:15px}
  .cct-inquiry-form{gap:6px}.cct-inquiry-form>label{margin-top:5px;font-size:15px}.cct-inquiry-form textarea{min-height:100px}.cct-inquiry-form .button{width:100%;min-width:0}
  .footer-contact{align-items:flex-start;text-align:left}
@@ -1359,7 +1377,48 @@ dialog.project-gallery-viewer::backdrop{background:rgba(5,13,40,.82);backdrop-fi
 @media(max-width:700px){.project-before-after--commercial-kitchen{height:auto;max-height:none;min-height:0;aspect-ratio:auto;grid-template-columns:minmax(0,1fr);grid-template-rows:none;overflow:visible}.project-before-after--commercial-kitchen figure{width:100%;height:auto;aspect-ratio:9/10}.project-before-after--commercial-kitchen img{width:100%;height:100%;max-height:none;object-fit:cover;object-position:50% 68%}}
 
 .project-viewer-stage--commercial-kitchen{place-items:start center}
+.project-viewer-shell{grid-template-rows:auto minmax(240px,1fr) auto auto;overflow:auto;scroll-padding-block-start:calc(30vh + 26px)}
+.project-viewer-header{position:sticky;top:0;z-index:2;background:var(--paper)}
+.project-viewer-header>div{min-inline-size:0;max-height:30vh;overflow:auto}
+.project-viewer-controls{grid-template-columns:minmax(min-content,1fr) minmax(0,auto) minmax(min-content,1fr)}
+.project-viewer-controls>*{min-inline-size:0;overflow-wrap:anywhere}
+@media(max-width:700px){.project-viewer-shell{grid-template-rows:auto minmax(190px,1fr) auto auto}}
 .project-before-after--commercial-kitchen{aspect-ratio:2/1}
 .project-before-after--commercial-kitchen figure{aspect-ratio:1/1}
 @media(max-width:700px){.project-before-after--commercial-kitchen{aspect-ratio:auto}.project-before-after--commercial-kitchen figure{aspect-ratio:3/2}}
 @media(min-width:761px) and (max-width:960px){.page-about-us .about-profile{grid-template-columns:1fr;align-items:start;gap:32px}.page-about-us .about-photo{max-width:420px}.page-about-us .about-copy{max-width:760px}}
+
+/* Keep automatic mobile inflation separate from user zoom/text enlargement. */
+.cct-inquiry-form .button{min-block-size:max(52px,calc(1.25em + 26px))}
+@media(max-width:1100px){
+ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+ h1,h2,h3,h4,h5,h6{overflow-wrap:break-word;word-break:normal;hyphens:manual}
+ .button,.primary-nav a,.nav-drop-toggle,.gallery-filters button,.review-controls button{overflow-wrap:normal;word-break:normal;hyphens:manual}
+ .button{height:auto;max-inline-size:100%;white-space:normal;flex-shrink:0}
+ .button span:last-child{flex-shrink:0}
+ .cct-inquiry-form{grid-auto-rows:minmax(min-content,auto)}
+ .cct-inquiry-form .button{min-block-size:52px;align-self:start}
+ .service-benefits-heading,.city-service-content>*,.contact-inquiry>*,.service-page-container>*,.about-profile>*{min-inline-size:0}
+ .section-heading>*{max-inline-size:100%}
+ .contact-methods>a[href^="mailto:"]{grid-template-columns:minmax(0,1fr) auto}
+ .contact-methods>a[href^="mailto:"] strong{overflow-wrap:anywhere;word-break:normal}
+}
+@media(max-width:1100px){
+ body.cct-text-reflow h1,body.cct-text-reflow h2{hyphens:manual}
+ body.cct-text-reflow h1 em,body.cct-text-reflow h2 em{font-size:inherit!important}
+ body.cct-text-reflow .button span:last-child{font-size:inherit!important}
+ body.cct-text-reflow .page-hero:not(.service-page-hero) h1,body.cct-text-reflow .hero-editorial h1,body.cct-text-reflow .final-cta h2,body.cct-text-reflow .section-heading h2,body.cct-text-reflow .gallery-process h2,body.cct-text-reflow .about-copy h2{font-size:1.5em!important;line-height:1.15}
+ body.cct-text-reflow .city-service-hero h1{font-size:1.25em!important}
+ body.cct-text-reflow.page-about-us .final-cta h2{font-size:1.375em!important}
+ body.cct-text-reflow .spotlight-copy h2{font-size:1em!important;line-height:1.2}
+ body.cct-text-reflow .contact-methods>a[href^="mailto:"] strong{font-size:1em!important;line-height:1.5}
+ body.cct-text-reflow.page-services .button,body.cct-text-reflow .service-page-detail .button{font-size:1em!important;padding-inline:12px;flex-wrap:wrap}
+}
+@media(max-width:760px){
+ .page-home .hero-editorial .hero-actions{display:flex;flex-wrap:wrap}
+ .page-home .hero-actions .button{flex:1 1 calc(50% - 4.5px);width:auto;min-inline-size:min(100%,10.5em)}
+ .page-home .hero-actions .text-link{flex-basis:100%}
+ .inquiry-dialog-heading h2{font-size:1.25rem;line-height:1.15}
+ .inquiry-dialog-heading .section-kicker{font-size:.6875rem;line-height:1.4}
+ .inquiry-dialog-heading>div{max-height:25vh;max-height:calc(var(--inquiry-vp-height,100vh) * .25)}
+}

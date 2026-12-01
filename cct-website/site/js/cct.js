@@ -1,6 +1,28 @@
 'use strict';
 
 (() => {
+  // Native text inflation can change used font sizes without changing the
+  // font measure used by CSS container queries. Select reflow from used text.
+  let textReflowFrame = null;
+  const updateTextReflow = () => {
+    textReflowFrame = null;
+    const width = document.documentElement.clientWidth;
+    const font = parseFloat(window.getComputedStyle(document.body).fontSize);
+    document.body.classList.toggle('cct-text-reflow', width <= 1100 && width <= 17 * font);
+  };
+  const scheduleTextReflow = () => {
+    if (textReflowFrame === null) textReflowFrame = window.requestAnimationFrame(updateTextReflow);
+  };
+  window.addEventListener('resize', scheduleTextReflow);
+  window.addEventListener('pageshow', scheduleTextReflow);
+  window.visualViewport?.addEventListener('resize', scheduleTextReflow);
+  document.addEventListener('visibilitychange', scheduleTextReflow);
+  document.fonts?.ready.then(scheduleTextReflow);
+  const textStyleObserver = new MutationObserver(scheduleTextReflow);
+  [document.documentElement, document.body].forEach(element => textStyleObserver.observe(element, { attributes: true, attributeFilter: ['style'] }));
+  if (window.ResizeObserver) new ResizeObserver(scheduleTextReflow).observe(document.body);
+  updateTextReflow();
+
   const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
   let keyboardModality = false;
   document.addEventListener('keydown', event => {
@@ -94,6 +116,14 @@
     const setDropdown = open => {
       dropdown.classList.toggle('open', open);
       dropdownToggle.setAttribute('aria-expanded', String(open));
+      dropdown.style.removeProperty('--nav-menu-shift');
+      if (open) {
+        const menu = dropdown.querySelector('.nav-drop-menu');
+        const bounds = menu.getBoundingClientRect();
+        const available = document.documentElement.clientWidth;
+        const shift = bounds.right > available - 8 ? available - 8 - bounds.right : bounds.left < 8 ? 8 - bounds.left : 0;
+        if (shift) dropdown.style.setProperty('--nav-menu-shift', `${shift}px`);
+      }
     };
     dropdownToggle.addEventListener('click', () => setDropdown(dropdownToggle.getAttribute('aria-expanded') !== 'true'));
     dropdownToggle.addEventListener('keydown', event => {
@@ -533,6 +563,7 @@
       }
       const submitButton = inquiryForm.querySelector('button[type="submit"]');
       if (submitButton) submitButton.disabled = true;
+      if (formStatus) formStatus.dataset.state = 'loading';
       if (formStatus) formStatus.textContent = 'Sending your inquiry...';
       try {
         const response = await fetch(inquiryForm.action || '/', {
@@ -542,8 +573,17 @@
         });
         if (!response.ok) throw new Error('Form submission failed');
         inquiryForm.reset();
-        if (formStatus) formStatus.textContent = 'Your inquiry was submitted. Email notification depends on the site configuration; Melissa will follow up soon.';
+        if (formStatus) {
+          formStatus.dataset.state = 'success';
+          formStatus.textContent = "Thank you! Your estimate request has been received. We'll be in touch soon to discuss your project.";
+          if (!formStatus.closest('[hidden]')) {
+            formStatus.tabIndex = -1;
+            formStatus.focus({ preventScroll: true });
+            formStatus.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+          }
+        }
       } catch {
+        if (formStatus) formStatus.dataset.state = 'error';
         if (formStatus) formStatus.textContent = 'We could not send your inquiry. Please call (401) 677-1000 or email melissa@concretecoatingtechnology.com.';
       } finally {
         if (submitButton) submitButton.disabled = false;
@@ -554,12 +594,52 @@
   const inquiryDialog = document.querySelector('[data-inquiry-dialog]');
   if (inquiryDialog) {
     const closeButtons = inquiryDialog.querySelectorAll('[data-close-inquiry]');
+    const panel = inquiryDialog.querySelector('.inquiry-dialog-panel');
+    const title = inquiryDialog.querySelector('#estimate-dialog-title');
+    const viewport = window.visualViewport;
+    const boundsProperties = ['--inquiry-vp-width', '--inquiry-vp-height', '--inquiry-vp-left', '--inquiry-vp-top'];
     let inquiryOpener = null;
     let inertState = [];
+    let savedScroll = null;
+    let restoreBody = null;
+    let restoreBounds = null;
+    let boundsFrame = null;
+    const preserveProperties = (element, properties) => {
+      const values = properties.map(property => [property, element.style.getPropertyValue(property), element.style.getPropertyPriority(property)]);
+      return () => values.forEach(([property, value, priority]) => {
+        if (value) element.style.setProperty(property, value, priority);
+        else element.style.removeProperty(property);
+      });
+    };
+    const updateBounds = () => {
+      boundsFrame = null;
+      if (inquiryDialog.hidden) return;
+      const width = viewport?.width || document.documentElement.clientWidth;
+      const height = viewport?.height || window.innerHeight;
+      inquiryDialog.style.setProperty('--inquiry-vp-width', `${width}px`);
+      inquiryDialog.style.setProperty('--inquiry-vp-height', `${height}px`);
+      inquiryDialog.style.setProperty('--inquiry-vp-left', `${viewport?.offsetLeft || 0}px`);
+      inquiryDialog.style.setProperty('--inquiry-vp-top', `${viewport?.offsetTop || 0}px`);
+      document.body.style.width = `${document.documentElement.clientWidth}px`;
+    };
+    const scheduleBounds = () => {
+      if (boundsFrame === null) boundsFrame = window.requestAnimationFrame(updateBounds);
+    };
     const openInquiry = opener => {
+      if (!inquiryDialog.hidden) return;
       inquiryOpener = opener;
+      savedScroll = { x: window.scrollX, y: window.scrollY };
+      restoreBody = preserveProperties(document.body, ['position', 'top', 'left', 'width']);
+      restoreBounds = preserveProperties(inquiryDialog, boundsProperties);
+      document.body.style.position = 'fixed';
+      document.body.style.top = `${-savedScroll.y}px`;
+      document.body.style.left = `${-savedScroll.x}px`;
       inquiryDialog.hidden = false;
       document.body.classList.add('inquiry-dialog-open');
+      updateBounds();
+      window.addEventListener('resize', scheduleBounds);
+      viewport?.addEventListener('resize', scheduleBounds);
+      viewport?.addEventListener('scroll', scheduleBounds);
       inertState = [...document.body.children]
         .filter(element => element !== inquiryDialog)
         .map(element => ({ element, inert: element.inert, ariaHidden: element.getAttribute('aria-hidden') }));
@@ -567,19 +647,33 @@
         element.inert = true;
         element.setAttribute('aria-hidden', 'true');
       });
-      inquiryDialog.querySelector('[name="name"]')?.focus();
+      panel?.querySelector('form')?.scrollTo(0, 0);
+      if (title) {
+        title.tabIndex = -1;
+        title.focus({ preventScroll: true });
+      }
     };
     const closeInquiry = () => {
       if (inquiryDialog.hidden) return;
       inquiryDialog.hidden = true;
+      window.removeEventListener('resize', scheduleBounds);
+      viewport?.removeEventListener('resize', scheduleBounds);
+      viewport?.removeEventListener('scroll', scheduleBounds);
+      if (boundsFrame !== null) window.cancelAnimationFrame(boundsFrame);
+      boundsFrame = null;
       document.body.classList.remove('inquiry-dialog-open');
+      restoreBody?.();
+      restoreBounds?.();
       inertState.forEach(({ element, inert, ariaHidden }) => {
         element.inert = inert;
         if (ariaHidden === null) element.removeAttribute('aria-hidden');
         else element.setAttribute('aria-hidden', ariaHidden);
       });
-      inquiryOpener?.focus();
+      if (savedScroll) window.scrollTo({ left: savedScroll.x, top: savedScroll.y, behavior: 'instant' });
+      if (inquiryOpener?.isConnected) inquiryOpener.focus({ preventScroll: true });
       inquiryOpener = null;
+      savedScroll = null;
+      restoreBody = restoreBounds = null;
     };
     document.addEventListener('click', event => {
       const link = event.target.closest('a[href]');
@@ -611,10 +705,12 @@
       if (!focusable.length) return;
       const first = focusable[0];
       const last = focusable[focusable.length - 1];
-      if (event.shiftKey && document.activeElement === first) {
+      const active = document.activeElement;
+      const outsideTabOrder = !focusable.includes(active);
+      if (event.shiftKey && (active === first || outsideTabOrder)) {
         event.preventDefault();
         last.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
+      } else if (!event.shiftKey && (active === last || (outsideTabOrder && active !== title))) {
         event.preventDefault();
         first.focus();
       }
